@@ -149,7 +149,14 @@ AcquisitionRun::AcquisitionRun(OScDev_Device *device, OScDev_Acquisition *acq)
                    ChannelsToRegister(GetData(device)),
                    [this](std::vector<Tag> const &tags, timestamp_t end_time) {
                        return Push(tags, end_time);
-                   }) {}
+                   }) {
+    // Constructing the measurement does not wait for it to go live on the
+    // hardware. The scan may begin as soon as Arm() returns, so wait here to
+    // avoid losing its first tags.
+    constexpr std::int64_t syncTimeout_ms = 5000;
+    if (!GetData(device)->tagger->sync(syncTimeout_ms))
+        throw std::runtime_error("Timed out synchronizing the Time Tagger");
+}
 
 bool AcquisitionRun::isRunning() { return measurement_.isRunning(); }
 
