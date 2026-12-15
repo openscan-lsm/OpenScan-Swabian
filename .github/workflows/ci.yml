@@ -47,7 +47,7 @@ jobs:
         uses: compnerd/gha-setup-vsdevenv@452f99effa381b81c025ccfbdccaca509bff1b29 # v7
 
       - name: Set up ccache
-        uses: hendrikmuhs/ccache-action@v1.2.24
+        uses: hendrikmuhs/ccache-action@d13549f86cd58e3d99fb3f66158fef93990948af # v1.2.28
 
       - name: Enable ccache depend mode
         if: runner.os == 'Windows'
