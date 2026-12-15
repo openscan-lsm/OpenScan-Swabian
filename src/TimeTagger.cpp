@@ -209,7 +209,7 @@ static OScDev_Error Arm(OScDev_Device *device, OScDev_Acquisition *acq) {
         return OScDev_Error_ReturnAsCode(OScDev_Error_Create(e.what()));
     }
 
-    OScDev_Log_Info(device, "Arming Swabian Time Tagger acquisition");
+    OScDev_Log_Info(device, "Armed Swabian Time Tagger acquisition");
     return OScDev_OK;
 }
 
