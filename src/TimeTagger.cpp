@@ -226,9 +226,6 @@ static OScDev_Error Stop(OScDev_Device *device) {
 static OScDev_Error IsRunning(OScDev_Device *device, bool *isRunning) {
     auto &run = GetData(device)->run;
     *isRunning = run && run->isRunning();
-    OScDev_Log_Info(device, ("Swabian Time Tagger acquisition is running: " +
-                             std::string(*isRunning ? "true" : "false"))
-                                .c_str());
     return OScDev_OK;
 }
 
